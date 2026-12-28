@@ -16,7 +16,7 @@ Across 20 runs per scenario, giving the avenue more green time made the longest 
 
 These are simulation results. The road layout and bus schedules come from public records. The starting signal timings and the numbers of cars and pedestrians are assumptions. We need observations from the street to learn how much time people could actually save.
 
-[Explore the simulation](https://patrickpassosb.github.io/santo-andre-traffic/web/?lang=en) · [Inspect the original runs](https://github.com/patrickpassosb/santo-andre-traffic/blob/main/results/runs.csv)
+[Read the study](simulations/santo-andre-pereira-barreto/README.md) · [Explore the simulation](https://patrickpassosb.github.io/santo-andre-traffic/web/?lang=en) · [Inspect the runs](simulations/santo-andre-pereira-barreto/results/runs.csv)
 
 ## Try it in your city
 
