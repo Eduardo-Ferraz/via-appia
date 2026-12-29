@@ -1,0 +1,33 @@
+rows equal to the committed file, every column: 360 of 360
+all runs: 680 | teleports 32 | collisions 0 | missing or unfinished trips 0
+
+10 more seconds of side green, change in total hours lost, paired by seed
+pattern | avenue cars per hour, each direction | roundabout cars per hour | change ± 95% | blocked in the reference | avenue delay, reference to changed
+toward_avenue | 1400 | 1200 | -67.9 ± 39.1 | 42% | 22 s to 36 s
+toward_avenue | 1400 | 1000 | -43.4 ± 10.3 | 33% | 22 s to 33 s
+toward_avenue | 1400 | 800 | -16.0 ± 3.7 | 28% | 22 s to 32 s
+toward_avenue | 1400 | 600 | +4.5 ± 1.5 | 11% | 22 s to 32 s
+toward_avenue | 1000 | 1400 | -199.3 ± 15.9 | 46% | 19 s to 26 s
+toward_avenue | 1000 | 1200 | -96.8 ± 18.9 | 41% | 19 s to 26 s
+toward_avenue | 1000 | 1000 | -42.9 ± 5.6 | 34% | 19 s to 26 s
+toward_avenue | 1000 | 800 | -18.7 ± 3.7 | 27% | 19 s to 26 s
+toward_avenue | 1000 | 600 | +0.9 ± 1.3 | 11% | 19 s to 26 s
+toward_avenue | 1000 | 400 | +3.4 ± 0.3 | 1% | 19 s to 26 s
+toward_avenue | 600 | 1200 | -86.2 ± 11.4 | 41% | 16 s to 23 s
+toward_avenue | 600 | 1000 | -46.1 ± 7.3 | 33% | 16 s to 23 s
+toward_avenue | 600 | 800 | -21.1 ± 4.8 | 28% | 16 s to 22 s
+toward_avenue | 600 | 600 | -1.3 ± 1.7 | 12% | 16 s to 22 s
+from_avenue | 1400 | 1200 | +180.7 ± 8.3 | 5% | 89 s to 221 s
+from_avenue | 1400 | 1000 | +134.3 ± 14.8 | 2% | 57 s to 163 s
+from_avenue | 1400 | 800 | +99.2 ± 12.0 | 0% | 39 s to 124 s
+from_avenue | 1400 | 600 | +54.8 ± 8.3 | 0% | 26 s to 77 s
+from_avenue | 1000 | 1400 | +54.1 ± 23.3 | 12% | 82 s to 136 s
+from_avenue | 1000 | 1200 | +39.8 ± 21.8 | 6% | 51 s to 92 s
+from_avenue | 1000 | 1000 | +38.5 ± 6.1 | 2% | 25 s to 64 s
+from_avenue | 1000 | 800 | +17.8 ± 4.8 | 0% | 20 s to 41 s
+from_avenue | 1000 | 600 | +7.1 ± 1.2 | 0% | 19 s to 30 s
+from_avenue | 1000 | 400 | +4.4 ± 0.3 | 0% | 19 s to 26 s
+from_avenue | 600 | 1200 | +16.9 ± 6.3 | 4% | 22 s to 44 s
+from_avenue | 600 | 1000 | +6.0 ± 2.4 | 2% | 18 s to 27 s
+from_avenue | 600 | 800 | +2.6 ± 0.2 | 1% | 17 s to 24 s
+from_avenue | 600 | 600 | +2.5 ± 0.3 | 0% | 17 s to 23 s
