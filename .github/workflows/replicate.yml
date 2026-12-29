@@ -1,42 +1,15 @@
-name: Repeat the offset test
+name: Join the repeated runs
 on:
   push:
     branches: [review-pr4]
 permissions:
-  contents: read
+  contents: write
+  actions: read
 defaults:
   run:
     working-directory: simulations/santo-andre-pereira-barreto
 jobs:
-  tests:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-      - run: uv sync
-      - run: uv run pytest -q
-      - run: uv run python scripts/verify_experiments.py
-      - run: uv run python scripts/offset_sensitivity.py --summary > /dev/null && git diff --exit-code -- results && echo "summary rebuilt exactly"
-  runs:
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        kind: [same, new]
-        shard: [0, 1, 2, 3, 4]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-      - run: uv sync
-      - run: time uv run python review/replicate.py ${{ matrix.kind }} ${{ matrix.shard }} 5
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.kind }}-${{ matrix.shard }}
-          path: simulations/santo-andre-pereira-barreto/review/*.csv
-  compare:
-    needs: runs
+  join:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -45,5 +18,15 @@ jobs:
         with:
           path: simulations/santo-andre-pereira-barreto/review
           merge-multiple: true
+          run-id: 52552312501
+          github-token: ${{ github.token }}
       - run: uv sync
-      - run: uv run python review/replicate.py compare
+      - run: uv run python review/replicate.py compare | tee review/output.txt
+      - run: |
+          for kind in same new; do (head -1 review/$kind-0.csv; tail -q -n +2 review/$kind-[0-4].csv | sort) > review/$kind.csv; done
+          rm review/same-[0-4].csv review/new-[0-4].csv
+          wc -l review/*.csv
+          python3 review/together.py | tee review/together.txt
+          git config user.name "Eduardo Capobiango Ferraz"
+          git config user.email "71150100+Eduardo-Ferraz@users.noreply.github.com"
+          git add review && git commit -m "Results of the repeated runs" && git push
