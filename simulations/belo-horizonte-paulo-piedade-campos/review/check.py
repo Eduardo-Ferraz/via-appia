@@ -28,7 +28,9 @@ def jobs():
     same = [(1000, (p, s, lv, sd)) for p in model.PATTERNS for lv in model.LEVELS for s in model.SCENARIOS for sd in model.SEEDS]
     other = [(v, (p, s, lv, sd)) for v in (600, 1400) for p in model.PATTERNS for lv in (600, 800, 1000, 1200)
              for s in ("reference", "side_green_plus_10s") for sd in model.SEEDS]
-    return [(v, (*j, 34100 + n)) for n, (v, j) in enumerate(same + other)]
+    # The model uses fixed ports from 34100 up. One of them is taken on GitHub's machines, twice in two tries, and stops everything.
+    # No port given: TraCI picks a free one. The port does not enter the simulation.
+    return [(v, (*j, None)) for v, j in same + other]
 
 
 def run(shard, shards):
