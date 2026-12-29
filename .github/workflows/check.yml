@@ -1,0 +1,50 @@
+name: Repeat the roundabout runs
+on:
+  push:
+    branches: [review-pr3]
+permissions:
+  contents: write
+defaults:
+  run:
+    working-directory: simulations/belo-horizonte-paulo-piedade-campos
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run pytest -q
+  runs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run python review/check.py ${{ matrix.shard }} 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.shard }}
+          path: simulations/belo-horizonte-paulo-piedade-campos/review/part-*.csv
+  compare:
+    needs: runs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/download-artifact@v4
+        with:
+          path: simulations/belo-horizonte-paulo-piedade-campos/review
+          merge-multiple: true
+      - run: uv sync
+      - run: |
+          uv run python review/check.py compare | tee review/output.txt
+          rm review/part-[0-7].csv
+          git config user.name "Eduardo Capobiango Ferraz"
+          git config user.email "71150100+Eduardo-Ferraz@users.noreply.github.com"
+          git add review/output.txt review/runs.csv && git commit -m "Results of the repeated roundabout runs" && git push
