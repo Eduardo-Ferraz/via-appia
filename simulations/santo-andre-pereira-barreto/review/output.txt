@@ -1,0 +1,17 @@
+
+same: 200 runs, 40 plans, seeds 42 to 46
+  rows equal to the committed file, every column: 200 of 200
+  runs with a teleport or a collision: 5 | with unfinished trips: 0
+  veh_hours_total: all start together 133.38 | random mean 136.61 (106.08 to 167.66) | wave 101.45, -25.7% | plans below the wave 0 | below all-start-together 14 | paired gap -35.16 ± 3.55
+  person_hours_lost: all start together 564.67 | random mean 543.04 (452.33 to 691.51) | wave 418.75, -22.9% | plans below the wave 0 | below all-start-together 27 | paired gap -124.29 ± 17.31
+  trolley_nb_speed_kmh: all start together 19.46 | random mean 19.00 (16.04 to 21.46) | wave 20.84, +9.7% | plans below the wave 37 | below all-start-together 25 | paired gap +1.84 ± 0.19
+  cross_max_queue_veh: all start together 37.20 | random mean 33.43 (30.40 to 39.00) | wave 34.40, +2.9% | plans below the wave 27 | below all-start-together 37 | paired gap +0.97 ± 2.23
+  ped_mean_wait_s: all start together 66.60 | random mean 65.42 (62.51 to 67.63) | wave 65.14, -0.4% | plans below the wave 19 | below all-start-together 31 | paired gap -0.28 ± 2.02
+
+new: 200 runs, 40 plans, seeds 47 to 51
+  runs with a teleport or a collision: 7 | with unfinished trips: 0
+  veh_hours_total: all start together 136.47 | random mean 142.23 (120.76 to 164.26) | wave 103.58, -27.2% | plans below the wave 0 | below all-start-together 15 | paired gap -38.66 ± 5.46
+  person_hours_lost: all start together 582.19 | random mean 552.84 (488.86 to 648.79) | wave 417.69, -24.4% | plans below the wave 0 | below all-start-together 31 | paired gap -135.15 ± 26.99
+  trolley_nb_speed_kmh: all start together 19.49 | random mean 18.85 (16.27 to 20.47) | wave 20.90, +10.8% | plans below the wave 40 | below all-start-together 28 | paired gap +2.05 ± 0.41
+  cross_max_queue_veh: all start together 38.60 | random mean 35.48 (32.00 to 41.00) | wave 36.80, +3.7% | plans below the wave 32 | below all-start-together 36 | paired gap +1.32 ± 1.78
+  ped_mean_wait_s: all start together 63.22 | random mean 65.38 (63.49 to 67.98) | wave 66.70, +2.0% | plans below the wave 37 | below all-start-together 0 | paired gap +1.33 ± 3.56
